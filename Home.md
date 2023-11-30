@@ -9,6 +9,7 @@ This technique allows you to move the "plumbing" of your project away from the m
 `index.php`:
 
 ```php
+<?php
 function go(HTMLDocument $document, Database $db):void {
 	$ul = $document->querySelector("ul");
 
