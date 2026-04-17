@@ -14,14 +14,6 @@ It is intentionally small: There's no compiled container, no configuration forma
 - Invokes functions and methods by matching parameter types to registered services.
 - Implements `Psr\Container\ContainerInterface`.
 
-## Recommended reading order
-
-1. [[Getting started]]
-2. [[Container class]]
-3. [[Lazy loaders]]
-4. [[Injector class]]
-5. [[Exception handling]]
-
 ## A tiny example
 
 ```php
