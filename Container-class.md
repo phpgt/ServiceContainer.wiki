@@ -15,8 +15,8 @@ In normal application code, the constructor does not need any arguments.
 An optional `Injector` can be supplied, which is mainly useful when composing advanced setups or tests:
 
 ```php
-use Gt\ServiceContainer\Container;
-use Gt\ServiceContainer\Injector;
+use GT\ServiceContainer\Container;
+use GT\ServiceContainer\Injector;
 
 $baseContainer = new Container();
 $injector = new Injector($baseContainer);
