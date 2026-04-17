@@ -1,29 +1,59 @@
-The PHP.Gt/ServiceContainer is a library to handle automatic [dependency injection] within your projects, and is used to automatically provide parameters to `go` and `do` functions within [WebEngine] projects.
+PHP.GT/ServiceContainer is a small dependency injection library centred around two classes: `Container` stores services, and `Injector` invokes functions or methods with those services supplied automatically.
 
-The [[Container class]] is used to instantiate the objects your project is dependent on in an efficient way.
+It is intentionally small: There's no compiled container, no configuration format, and no separate definition step. Object instances are registered directly, or lazy loaders can be registered that know how to build them later.
 
-The [[Injector class]] is used to provide the objects from the Container to functions of your application, according to the functions' parameter types.
+> [!NOTE]
+> If you are building with WebEngine, this library is usually already in place for you. The framework uses it to provide typed objects to page logic such as `go()` and `do()` functions.
 
-This technique allows you to move the "plumbing" of your project away from the main logic functions. For example, below is an `index.php` of a WebEngine application, where the entry point `go` function is automatically provided all the objects that are requested in the function parameters. Note that the developer can change the order of the parameters, drop parameters, or introduce new parameters to the `go` function, and the Service Container will automatically inject the correct objects without any need to reconfigure.
+## What this library does
 
-`index.php`:
+- Stores object instances by class name.
+- Resolves interfaces and parent classes to registered concrete objects.
+- Supports lazy service construction through callbacks.
+- Can discover loader methods from a plain PHP object by reading return types.
+- Invokes functions and methods by matching parameter types to registered services.
+- Implements `Psr\Container\ContainerInterface`.
+
+## Recommended reading order
+
+1. [[Getting started]]
+2. [[Container class]]
+3. [[Lazy loaders]]
+4. [[Injector class]]
+5. [[Exception handling]]
+
+## A tiny example
 
 ```php
-<?php
-function go(HTMLDocument $document, Database $db):void {
-	$ul = $document->querySelector("ul");
+use GT\ServiceContainer\Container;
+use GT\ServiceContainer\Injector;
 
-	foreach($db->fetchAll("example/getAll") as $row) {
-		$li = $document->createElement("li");
-		$li->textContent = $row->getString("name");
-		$ul->appendChild($li);
+// The example class we'll pass to the container:
+class HelloWorld {
+	public function greet():string {
+		return "Hello, world!";
 	}
 }
+
+// This function will be called with the HelloWorld object already instantiated:
+function example(HelloWorld $helloWorld):string {
+	return "<p>" . $helloWorld->greet() . "</p>";
+}
+
+// Start a Container and insert an instance of HelloWorld. 
+$container = new Container();
+$container->set(new HelloWorld());
+
+// Give an Injector a reference to the container:
+$injector = new Injector($container);
+
+// Finally, call the example function above - the function's parameters are
+// handled automatically.
+$html = $injector->invoke(null, example(...));
 ```
 
-***
+In a nutshell: your application code asks for typed objects in function parameters, and the service container supplies them from one central place.
 
-In the next section, learn more about the [[Container class]].
+---
 
-[dependency injection]: https://en.wikipedia.org/wiki/Dependency_injection
-[WebEngine]: https://www.php.gt/webengine
+To get set up from scratch, read [[Getting started]].

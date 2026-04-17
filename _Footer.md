@@ -1,1 +1,1 @@
-PHP.Gt/ServiceContainer is a separately maintained component of [PHP.Gt/WebEngine](https://www.php.gt/webengine).
+PHP.GT/ServiceContainer is a separately maintained component that powers dependency injection features in [PHP.GT/WebEngine](https://www.php.gt/webengine).
